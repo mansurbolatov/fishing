@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Виды рыб</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(to bottom, #d8f3dc, #b7e4c7);
+  color: #1b4332;
+  margin: 0;
+  padding: 60px 20px;
+  line-height: 1.6;
+}
+
+/* 🔙 Кнопка назад */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, #2d6a4f, #52b788);
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.back-button:hover {
+  background: linear-gradient(135deg, #40916c, #74c69d);
+  transform: scale(1.05);
+}
+
+/* Заголовок */
+h1 {
+  text-align: center;
+  font-size: 2.3em;
+  color: #081c15;
+  margin-top: 30px;
+}
+
+/* Фильтр */
+.filter-buttons {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.filter-buttons button {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #1b4332;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-buttons button:hover {
+  background: #2d6a4f;
+  transform: scale(1.05);
+}
+
+/* Карточки */
+.fish-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fish-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  width: 260px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.fish-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.fish-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.fish-card h3 {
+  color: #1b4332;
+  margin-bottom: 8px;
+  font-size: 1.2em;
+}
+
+/* Блок характеристик */
+.fish-specs {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  display: none; /* Скрыт по умолчанию */
+}
+
+.fish-specs h2 {
+  text-align: center;
+  color: #2e7d32;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.fish-card-spec {
+  border-bottom: 1px solid #e0eae0;
+  padding: 15px 0;
+}
+
+.fish-card-spec:last-child {
+  border-bottom: none;
+}
+
+.fish-card-spec h3 {
+  margin: 0 0 8px;
+  color: #1b5e20;
+  font-size: 20px;
+}
+
+.fish-card-spec p {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.spec-label {
+  font-weight: bold;
+  color: #386e3f;
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-button">← Назад на главную</a>
+
+<h1>🐟 Виды рыб</h1>
+
+<div class="filter-buttons">
+  <button onclick="filterFish('all')">Все</button>
+  <button onclick="filterFish('predator')">Хищная</button>
+  <button onclick="filterFish('peaceful')">Мирная</button>
+</div>
+
+<div class="fish-container">
+  <!-- Карточки рыб -->
+  <div class="fish-card predator" data-fish="catfish">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\сом145.jpg" alt="Сом">
+    <h3>Сом</h3>
+    
+  </div>
+  <div class="fish-card peaceful" data-fish="carp">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\сазан1.jpg" alt="Сазан">
+    <h3>Сазан</h3>
+    
+  </div>
+  <div class="fish-card predator" data-fish="asp">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\жерех.jpg" alt="Жерех">
+    <h3>Жерех</h3>
+    
+  </div>
+  <div class="fish-card predator" data-fish="zander">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\судак.jpg" alt="Судак">
+    <h3>Судак</h3>
+    
+  </div>
+  <div class="fish-card predator" data-fish="pike">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\щука145.jpg" alt="Щука">
+    <h3>Щука</h3>
+    
+  </div>
+  <div class="fish-card predator" data-fish="perch">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\окунь.jpg" alt="Окунь">
+    <h3>Окунь</h3>
+    
+  </div>
+  <div class="fish-card peaceful" data-fish="vobla">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\вовла.jpg" alt="Вобла">
+    <h3>Вобла</h3>
+    
+  </div>
+  <div class="fish-card peaceful" data-fish="rudd">
+    <img src="D:\WinUsers\Mansur\Desktop\Сайт хобби\красноперка.jpg" alt="Красноперка">
+    <h3>Красноперка</h3>
+    
+  </div>
+</div>
+
+<!-- 🔹 Блок характеристик -->
+<div class="fish-specs" id="fishSpecs">
+  <h2>Характеристики рыбы</h2>
+  <div id="fishSpecContent"></div>
+</div>
+
+<script>
+// Фильтр
+function filterFish(type) {
+  const items = document.querySelectorAll('.fish-card');
+  items.forEach(item => {
+    if(type === 'all' || item.classList.contains(type)){
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// Данные характеристик
+const fishData = {
+catfish: `<div class="fish-card-spec"><h3>Сом</h3>
+<p><span class="spec-label">Ловля:</span> Ранняя весна, близко к зимовальным ямам.</p>
+<p><span class="spec-label">Нерест:</span> Температура воды 14–16℃, в начале мая.</p>
+<p><span class="spec-label">Приманки:</span> Живец, лягушки, моллюски, дождевые черви, раки, креветки, резка, мясо, крупные насекомые.</p>
+<p><span class="spec-label">Снасти:</span> Донки, поплавочная, спиннинг, квочение.</p></div>`,
+
+carp: `<div class="fish-card-spec"><h3>Сазан</h3>
+<p><span class="spec-label">Описание:</span> Толстое удлинённое тело, крупная чешуя с узором, усики.</p>
+<p><span class="spec-label">Нерест:</span> Прибрежная зона, заливные луга, брачные игры.</p>
+<p><span class="spec-label">Приманки:</span> Черви, опарыши, мясо моллюсков, улитки, кукуруза, бойлы.</p>
+<p><span class="spec-label">Снасти:</span> Маховые удочки, фидер, донки, джиг-спиннинг.</p></div>`,
+
+asp: `<div class="fish-card-spec"><h3>Жерех</h3>
+<p><span class="spec-label">Описание:</span> Агрессивный хищник, серебристое тело, красные плавники.</p>
+<p><span class="spec-label">Нерест:</span> Середина апреля – начало мая, 7–15℃, перекаты, песчано-глинистое дно.</p>
+<p><span class="spec-label">Приманки:</span> Елец, уклейка, горох, кукуруза, перловка, черви, стрекозы, опарыш.</p>
+<p><span class="spec-label">Снасти:</span> Маховые удочки, нахлыст, лёгкий спиннинг.</p></div>`,
+
+zander: `<div class="fish-card-spec"><h3>Судак</h3>
+<p><span class="spec-label">Описание:</span> Ценный промысловый хищник, избегает зарослей.</p>
+<p><span class="spec-label">Нерест:</span> Температура воды 12–15℃, мелководье с кустами.</p>
+<p><span class="spec-label">Приманки:</span> Мальки, черви, моллюски, лягушки, пиявки.</p>
+<p><span class="spec-label">Снасти:</span> Спиннинги, донки, жерлицы, маховые удочки.</p></div>`,
+
+pike: `<div class="fish-card-spec"><h3>Щука</h3>
+<p><span class="spec-label">Описание:</span> Торпедовидное тело, острая пасть, диетическое мясо.</p>
+<p><span class="spec-label">Нерест:</span> Верховья рек – ранний, озёра – позже, температура воды 3–6℃.</p>
+<p><span class="spec-label">Приманки:</span> Мелкая рыба, лягушки, речная минога, крупные черви.</p>
+<p><span class="spec-label">Снасти:</span> Спиннинг, донки, кружки, жерлицы (не более 10 крючков).</p></div>`,
+
+perch: `<div class="fish-card-spec"><h3>Окунь</h3>
+<p><span class="spec-label">Описание:</span> Широкое туловище с полосами, желтоватый живот, тёмная спина.</p>
+<p><span class="spec-label">Нерест:</span> С марта до мая, сразу после щуки.</p>
+<p><span class="spec-label">Приманки:</span> Живец, червь, опарыш, ручейник, пиявка, потроха.</p>
+<p><span class="spec-label">Снасти:</span> Маховые удочки, спиннинги, жерлицы, кружки.</p></div>`,
+
+vobla: `<div class="fish-card-spec"><h3>Вобла</h3>
+<p><span class="spec-label">Описание:</span> Каспийская рыба, крупнее плотвы, до 30 см.</p>
+<p><span class="spec-label">Нерест:</span> Конец февраля, вода ≥8℃, миграция к устьям рек.</p>
+<p><span class="spec-label">Приманки:</span> Каши, черви, опарыши, мотыль, жмых, кукуруза.</p>
+<p><span class="spec-label">Снасти:</span> Маховые и донные удочки.</p></div>`,
+
+rudd: `<div class="fish-card-spec"><h3>Красноперка</h3>
+<p><span class="spec-label">Описание:</span> Красивое серебристое тело, стайная рыба.</p>
+<p><span class="spec-label">Нерест:</span> Апрель–июнь, вода ≥15℃, окраска самцов яркая.</p>
+<p><span class="spec-label">Приманки:</span> Насекомые, личинки, черви, опарыши.</p>
+<p><span class="spec-label">Снасти:</span> Штекер, ультралайт спиннинг (2–5 г).</p></div>`
+};
+
+// Клик по карточке
+const fishCards = document.querySelectorAll('.fish-card');
+const specsBlock = document.getElementById('fishSpecs');
+const specsContent = document.getElementById('fishSpecContent');
+
+fishCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const fishKey = card.getAttribute('data-fish');
+    specsContent.innerHTML = fishData[fishKey];
+    specsBlock.style.display = 'block';
+    specsBlock.scrollIntoView({behavior: 'smooth'});
+  });
+});
+</script>
+</body>
+</html>

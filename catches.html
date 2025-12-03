@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Мои уловы</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #d8f3dc, #b7e4c7);
+      color: #1b4332;
+      margin: 0;
+      padding: 60px 20px;
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #2d6a4f, #52b788);
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1em;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(135deg, #40916c, #74c69d);
+      transform: scale(1.05);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.3em;
+      margin-top: 30px;
+      color: #081c15;
+    }
+
+    p.title-text {
+      max-width: 900px;
+      margin: 10px auto 30px;
+      text-align: center;
+      font-size: 1.1em;
+    }
+
+    .catches-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .catch-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .catch-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .catch-card img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .catch-card h3 {
+      color: #1b4332;
+      margin-bottom: 8px;
+      font-size: 1.4em;
+    }
+
+    /* Текст по центру */
+    .catch-card p {
+      font-size: 1em;
+      color: #2d6a4f;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-button">← Назад на главную</a>
+
+  <h1>🎣 Мои уловы</h1>
+  <p class="title-text">Здесь я делюсь фотографиями и рассказами о своих самых удачных рыбалках.</p>
+
+  <div class="catches-container">
+    <!-- Сазан -->
+    <div class="catch-card">
+      <img src="D:/WinUsers/Mansur/Desktop/Сайт хобби/сазан111.jpg" alt="Сазан">
+      <h3>Сазан — У Азамата</h3>
+      <p>Небольшой, но красивый сазан весом 2-3 кг. Отлично провёл день на рыбалке!</p>
+    </div>
+
+    <!-- Карась -->
+    <div class="catch-card">
+      <img src="D:/WinUsers/Mansur/Desktop/Сайт хобби/карась123.jpg" alt="Карась">
+      <h3>Карась — озеро Или</h3>
+      <p>Тёплый день и спокойная вода — идеальные условия. Карась весил около 500 грамм.</p>
+    </div>
+
+    <!-- Судак -->
+    <div class="catch-card">
+      <img src="D:/WinUsers/Mansur/Desktop/Сайт хобби/Судак1234.jpg" alt="Судак">
+      <h3>Судак — Капчагай</h3>
+      <p>Поймал в вечерние часы, около 7 вечера. Отличный улов весом почти 1 кг!</p>
+    </div>
+  </div>
+
+</body>
+</html>
